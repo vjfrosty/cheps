@@ -1,0 +1,32 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read the upstream commit the skill was built from
+        id: upstream
+        run: echo "commit=$(sed -n 's/^commit //p' cheps/UPSTREAM)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: cursor/plugins
+          ref: ${{ steps.upstream.outputs.commit }}
+          path: upstream
+
+      - name: Check that cheps/ matches a fresh build
+        run: node tools/build.mjs --upstream upstream --check
+
+      - name: Test the make-bot-ui server
+        run: node --test src/overrides/*/scripts/test/*.test.mjs
