@@ -6,7 +6,7 @@ Rigorous engineering workflows for Claude Code, packed as one skill.
 
 `claude-code` · `claude-skill` · `agent-skills` · `ai-agents` · `subagents` · `developer-workflow` · `code-quality` · `code-review` · `tdd` · `pstack` · `potato`
 
-**Port by [vjfrosty](https://github.com/vjfrosty)** · based on [pstack](https://github.com/cursor/plugins/tree/main/pstack) by poteto (Lauren Tan) · [MIT license](LICENSE)
+**Port by Yasen Ivanov ([vjfrosty](https://github.com/vjfrosty))** · based on [pstack](https://github.com/cursor/plugins/tree/main/pstack) by poteto (Lauren Tan) · [MIT license](LICENSE)
 
 cheps is an unofficial port of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by poteto (Lauren Tan). pstack is written for Cursor. cheps rewrites it for Claude Code and renames it, so nobody mistakes it for the original. It is not affiliated with or endorsed by Cursor or the original author. The ideas, playbooks and principles are theirs. The port is mine.
 
@@ -104,11 +104,13 @@ node tools/build.mjs --upstream upstream --zip    # also writes cheps.zip for cl
 - `src/` holds what this port wrote from scratch: the Claude Code notes, the claude.ai fallbacks, and the Claude Code version of `make-bot-ui`.
 - `cheps/UPSTREAM` records the upstream commit the skill was built from.
 
+[`CONTRIBUTING.md`](CONTRIBUTING.md) says where each kind of change goes, and [`CHANGELOG.md`](CHANGELOG.md) lists releases.
+
 The build fails when a rule stops matching or a Cursor or pstack name is left over, so an upstream change cannot slip through unported. When that happens, fix the rule in `tools/rewrites.mjs` and build again.
 
 ## Credits
 
-- 🍟 **[vjfrosty](https://github.com/vjfrosty)**: the Claude Code port. That covers the build tools, the rewrite rules, the single-skill router, the Claude Code and claude.ai notes, and the Claude Code version of `make-bot-ui`.
+- 🍟 **Yasen Ivanov ([vjfrosty](https://github.com/vjfrosty))**: the Claude Code port. That covers the build tools, the rewrite rules, the single-skill router, the Claude Code and claude.ai notes, and the Claude Code version of `make-bot-ui`.
 - 🥔 **[poteto](https://x.com/poteto) (Lauren Tan)**: [pstack](https://github.com/cursor/plugins/tree/main/pstack), the original work. The playbooks, principles, skills and guide are theirs.
 - **[Cursor](https://github.com/cursor/plugins)**: the `control-ui`, `control-cli` and `deslop` skills, from `cursor-team-kit`.
 
@@ -118,4 +120,4 @@ cheps is unofficial. It is not affiliated with or endorsed by Cursor, the origin
 
 [MIT](LICENSE). You can use, change, share and sell it, as long as copies keep the license and copyright notices. It comes with no warranty.
 
-The upstream notices are kept in [`cheps/licenses/`](cheps/licenses/): pstack is © Lauren Tan, and the `cursor-team-kit` skills are © Cursor. The port is © vjfrosty.
+[`NOTICE.md`](NOTICE.md) says who owns which part. The upstream notices are kept in [`cheps/licenses/`](cheps/licenses/): pstack is © Lauren Tan, and the `cursor-team-kit` skills are © Cursor. The port is © Yasen Ivanov.

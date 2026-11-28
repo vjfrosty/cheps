@@ -117,5 +117,5 @@ The playbooks call these by name. They come from the `cursor-team-kit` plugin (M
 - `agents/`: the `cheps-agent` and `comment-sicko` subagent definitions.
 - `docs/harness/`: the Claude Code notes and the claude.ai fallbacks.
 - `docs/guide/`: the guide, a walkthrough of a first real task.
-- `LICENSE` and `licenses/`: MIT, with the upstream notices.
+- `LICENSE`, `NOTICE.md` and `licenses/`: MIT, who owns which part, and the upstream notices.
 - `UPSTREAM`: the cursor/plugins commit this was built from.

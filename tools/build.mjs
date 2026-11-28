@@ -179,6 +179,7 @@ renamed.set("licenses/pstack.txt", renamed.get("LICENSE"));
 renamed.delete("LICENSE");
 renamed.set("licenses/cursor-team-kit.txt", file(join(KIT, "LICENSE")));
 renamed.set("LICENSE", file(join(ROOT, "LICENSE")));
+renamed.set("NOTICE.md", file(join(ROOT, "NOTICE.md")));
 
 // The router. Sub-skill descriptions are read after the rewrite and rename passes, so the tables match the files.
 const described = (dir) => ({ dir, ...frontmatter(renamed.get(`skills/${dir}/SKILL.md`).bytes.toString("utf8")) });
@@ -244,7 +245,7 @@ ${table(all.filter(isPrinciple))}
 - \`agents/\`: the \`cheps-agent\` and \`comment-sicko\` subagent definitions.
 - \`docs/harness/\`: the Claude Code notes and the claude.ai fallbacks.
 - \`docs/guide/\`: the guide, a walkthrough of a first real task.
-- \`LICENSE\` and \`licenses/\`: MIT, with the upstream notices.
+- \`LICENSE\`, \`NOTICE.md\` and \`licenses/\`: MIT, who owns which part, and the upstream notices.
 - \`UPSTREAM\`: the cursor/plugins commit this was built from.
 `;
 renamed.set("SKILL.md", { bytes: Buffer.from(SKILL), executable: false });
