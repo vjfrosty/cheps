@@ -46,6 +46,7 @@ const ENTRY = ["poteto-mode", "poteto-help", "setup-pstack"];
 // Upstream name → cheps name. Applied to paths and to text, longest first.
 // A bare `pstack` in a GitHub URL or a test fixture path is upstream's own path, so it stays.
 const RENAMES = [
+  [/@cursor-skill\/poteto-mode-tools/g, "@cheps-skill/cheps-mode-tools"],
   [/poteto-mode/g, "cheps-mode"],
   [/poteto-help/g, "cheps-help"],
   [/poteto-agent/g, "cheps-agent"],
@@ -152,16 +153,19 @@ for (const [path, text] of texts) {
 const CREDIT = `> Adapted from [pstack](${GITHUB}/tree/main/pstack) by poteto (Lauren Tan), MIT. cheps is an unofficial port for Claude Code.\n\n`;
 const renamed = new Map();
 const unported = [];
+// Scripts and manifests carry upstream names too, in package names and marker files. The statechart test corpus is
+// fixture data with upstream's own paths in it, so it stays byte for byte.
+const SCRIPT = /\.(ts|mjs|js|json|lock|tsv|html)$/;
+const FIXTURE = /^skills\/statechart\/scripts\/test\//;
 for (const [path, entry] of files) {
   const target = rename(path);
-  if (texts.has(path)) {
-    let text = rename(texts.get(path));
+  const script = !texts.has(path) && SCRIPT.test(path) && !FIXTURE.test(path);
+  if (texts.has(path) || script) {
+    let text = rename(texts.get(path) ?? entry.bytes.toString("utf8"));
     if (path === "docs/guide/README.md") text = text.replace(/^(# [^\n]*\n\n)/, `$1${CREDIT}`);
-    if (target.endsWith(".md")) {
-      text.split("\n").forEach((line, i) => {
-        if (UPSTREAM_NAME.test(line) && !UPSTREAM_OK.test(line)) unported.push(`upstream name left: ${target}:${i + 1}: ${line.slice(0, 140)}`);
-      });
-    }
+    text.split("\n").forEach((line, i) => {
+      if (UPSTREAM_NAME.test(line) && !UPSTREAM_OK.test(line)) unported.push(`upstream name left: ${target}:${i + 1}: ${line.slice(0, 140)}`);
+    });
     entry.bytes = Buffer.from(text);
   }
   renamed.set(target, entry);

@@ -1,8 +1,10 @@
-# cheps
+# 🥔 cheps
 
 Rigorous engineering workflows for Claude Code, packed as one skill.
 
-`claude-code` · `claude-skill` · `agent-skills` · `ai-agents` · `subagents` · `developer-workflow` · `code-quality` · `code-review` · `tdd` · `pstack`
+> 🥔 → 🍟 **pstack is poteto's stack. cheps is what you get when you slice that potato and fry it for Claude Code.** Same potato, different kitchen.
+
+`claude-code` · `claude-skill` · `agent-skills` · `ai-agents` · `subagents` · `developer-workflow` · `code-quality` · `code-review` · `tdd` · `pstack` · `potato`
 
 **Port by [vjfrosty](https://github.com/vjfrosty)** · based on [pstack](https://github.com/cursor/plugins/tree/main/pstack) by poteto (Lauren Tan) · [MIT license](LICENSE)
 
@@ -106,8 +108,8 @@ The build fails when a rule stops matching or a Cursor or pstack name is left ov
 
 ## Credits
 
-- **[vjfrosty](https://github.com/vjfrosty)**: the Claude Code port. That covers the build tools, the rewrite rules, the single-skill router, the Claude Code and claude.ai notes, and the Claude Code version of `make-bot-ui`.
-- **[poteto](https://x.com/poteto) (Lauren Tan)**: [pstack](https://github.com/cursor/plugins/tree/main/pstack), the original work. The playbooks, principles, skills and guide are theirs.
+- 🍟 **[vjfrosty](https://github.com/vjfrosty)**: the Claude Code port. That covers the build tools, the rewrite rules, the single-skill router, the Claude Code and claude.ai notes, and the Claude Code version of `make-bot-ui`.
+- 🥔 **[poteto](https://x.com/poteto) (Lauren Tan)**: [pstack](https://github.com/cursor/plugins/tree/main/pstack), the original work. The playbooks, principles, skills and guide are theirs.
 - **[Cursor](https://github.com/cursor/plugins)**: the `control-ui`, `control-cli` and `deslop` skills, from `cursor-team-kit`.
 
 cheps is unofficial. It is not affiliated with or endorsed by Cursor, the original author, or Anthropic.
