@@ -13,7 +13,7 @@ Before the first step, check once and keep the answers for the whole task:
 | Shell | Run `echo ok` with the code execution tool. | Tell the user to turn on **Code execution and file creation** under Settings → Capabilities. Skills need it. Until then, do the work in the reply and give every command as a block for the user to run. |
 | The user's code | Look for uploaded files, a zip, a pasted diff, or a GitHub connector. | Ask once for a zip of the repository or the files in scope. Do not guess at code you cannot see. |
 | Network | Run `curl -sI https://registry.npmjs.org` and `curl -sI https://github.com`. | Work offline: no clones, no installs beyond what the sandbox has. Say which step that blocked. |
-| Browser | Run `python3 -c "import playwright"` or `npx --no-install playwright --version`. | Use the "Browser" fallback below. |
+| Browser | Run `python3 -c "import playwright"` or `node -e "require.resolve('playwright')"`. | Use the "Browser" fallback below. |
 | GitHub | A GitHub connector with write tools, or `gh auth status`. | Use the "Forge, CI, and PRs" fallback below. |
 
 Unpack an uploaded repository into the sandbox and work there, so the shell steps run against real files.
@@ -44,7 +44,7 @@ Independence is what a lane loses, so be honest about it:
 ## Browser (`control-ui`)
 
 1. If Playwright and Chromium work in the sandbox, follow `control-ui` against a dev server you start there.
-2. Otherwise write the repro or verification as a Playwright script the user can run (`npx playwright test repro.spec.ts`), with the expected output written down before it runs, and ask them to paste the output back.
+2. Otherwise write the repro or verification as a Playwright script the user can run (`npx playwright@1.49.1 test repro.spec.ts`, or the version the project already pins), with the expected output written down before it runs, and ask them to paste the output back.
 3. For a visual bug, ask for a screenshot or recording, and the steps that trigger it. Name the evidence you need. Do not settle for "it looks fixed".
 
 A UI change is not verified until one of these produced evidence. Say which one did.

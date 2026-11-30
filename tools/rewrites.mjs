@@ -84,7 +84,7 @@ export const REWRITES = [
   {
     file: /^agents\/poteto-agent\.md$/,
     from: "search `~/.cursor/plugins/` for a file whose path ends in `skills/poteto-mode/SKILL.md`. If more than one file matches, use the copy whose `.cursor-plugin/plugin.json` has the highest `version`.",
-    to: "look for `skills/poteto-mode/SKILL.md` under `.claude/skills/pstack/`, then under `~/.claude/skills/pstack/`, and use the first that exists.",
+    to: "look for `skills/poteto-mode/SKILL.md` under `.claude/skills/pstack/`, then under `~/.claude/skills/pstack/`, and use the first that exists. If neither has it, cheps is installed as a plugin: search `~/.claude/plugins/cache/` for a file whose path ends in `pstack/skills/poteto-mode/SKILL.md`. If more than one file matches, use the copy whose `.claude-plugin/plugin.json` has the highest `version`.",
   },
 
   // setup-pstack
@@ -138,7 +138,7 @@ export const REWRITES = [
   {
     file: /^docs\/guide\/01-setup\.md$/,
     from: /## Install the plugin\n[\s\S]*?covers the other differences\.\n/,
-    to: "## Install the skill\n\nCopy the `pstack` folder to `~/.claude/skills/pstack/`, or to `.claude/skills/pstack/` inside one repository, then start a new Claude Code session. Every command in this guide is `/pstack <name>`, such as `/pstack setup-pstack`.\n\nOn claude.ai, upload `pstack.zip` under Settings → Capabilities → Skills. There pstack has no subagents, so it runs their steps inline, as [pstack on claude.ai](../harness/claude-ai.md) describes.\n",
+    to: "## Install the skill\n\nAs a Claude Code plugin, run `/plugin marketplace add vjfrosty/pstack`, then `/plugin install pstack@vjfrosty-plugins`. The plugin also installs the two subagents, and its command is `/pstack:pstack <name>` (bare `/pstack` works when no other command has that name).\n\nOr copy the `pstack` folder to `~/.claude/skills/pstack/`, or to `.claude/skills/pstack/` inside one repository, then start a new Claude Code session. Every command in this guide is `/pstack <name>`, such as `/pstack setup-pstack`.\n\nOn claude.ai, upload `pstack.zip` under Settings → Capabilities → Skills. There pstack has no subagents, so it runs their steps inline, as [pstack on claude.ai](../harness/claude-ai.md) describes.\n",
   },
   {
     file: /^docs\/guide\/01-setup\.md$/,

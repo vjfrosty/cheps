@@ -1,5 +1,7 @@
 # 🥔 cheps
 
+<img src="assets/logo.png" alt="cheps logo: a box of fries with a terminal prompt" width="160">
+
 Rigorous engineering workflows for Claude Code, packed as one skill.
 
 > 🥔 → 🍟 **pstack is poteto's stack. cheps is what you get when you slice that potato and fry it for Claude Code.** Same potato, different kitchen.
@@ -22,7 +24,20 @@ One skill, `cheps`, that routes to 62 sub-skills:
 
 ## Install
 
-In Claude Code, copy the `cheps` folder into your skills folder:
+### As a plugin
+
+In Claude Code:
+
+```text
+/plugin marketplace add vjfrosty/cheps
+/plugin install cheps@vjfrosty-plugins
+```
+
+This installs the skill and both subagents (`cheps:cheps-agent`, `cheps:comment-sicko`). The command is `/cheps:cheps <name>`. Bare `/cheps` also works when no other command uses that name. If you copied cheps by hand before, delete `~/.claude/skills/cheps` so you don't end up with two `cheps` skills.
+
+### By hand
+
+Copy the `cheps` folder into your skills folder:
 
 ```bash
 git clone https://github.com/vjfrosty/cheps
