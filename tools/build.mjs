@@ -15,7 +15,7 @@
 
 import { execFileSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve as absolute } from "node:path";
+import { dirname, join, posix, relative, resolve as absolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CURSOR_OK, LEFTOVERS, rewrite, slashRule } from "./rewrites.mjs";
 
@@ -65,6 +65,9 @@ const rename = (text) => RENAMES.reduce((value, [from, to]) => value.replace(fro
 const UPSTREAM_NAME = /poteto|\bpstack\b/i;
 const UPSTREAM_OK = /cursor\/plugins|plugins\/pstack|by poteto|poteto's pstack|x\.com\/poteto/i;
 
+// Bundle paths always use `/`, so the rules in rewrites.mjs match on Windows too.
+const bundlePath = (from, path) => relative(from, path).split(sep).join("/");
+
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
     if (name === ".DS_Store" || name === "node_modules") return [];
@@ -106,13 +109,16 @@ fail(problems);
 
 // 0. Collect.
 const copies = [
-  ...walk(SKILLS).filter((path) => !OVERRIDDEN.some((name) => path.startsWith(`${join(SKILLS, name)}/`))),
+  ...walk(SKILLS).filter((path) => !OVERRIDDEN.some((name) => path.startsWith(`${join(SKILLS, name)}${sep}`))),
   ...walk(join(PSTACK, "agents")),
   ...walk(join(PSTACK, "docs/guide")),
   join(PSTACK, "LICENSE"),
 ];
-const files = new Map(copies.map((path) => [relative(PSTACK, path), file(path)]));
-for (const path of walk(OVERRIDES)) files.set(join("skills", relative(OVERRIDES, path)), file(path));
+// The statechart test corpus is upstream's developer tests: 377 fixture files the skill never reads, enough to push the
+// plugin past the directory's 512-file limit.
+const DEV_ONLY = /^skills\/statechart\/scripts\/test\//;
+const files = new Map(copies.map((path) => [bundlePath(PSTACK, path), file(path)]).filter(([path]) => !DEV_ONLY.test(path)));
+for (const path of walk(OVERRIDES)) files.set(posix.join("skills", bundlePath(OVERRIDES, path)), file(path));
 
 // 1. Cursor wording → Claude Code wording.
 const REWRITABLE = /^((skills|agents)\/.*\.(md|sh)|docs\/guide\/.*\.md)$/;
@@ -141,7 +147,7 @@ for (const [path, text] of texts) {
     text.replace(LINK, (link, href) => {
       const target = href.replace(/[#?].*/, "");
       if (!target || /^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith("/")) return link;
-      const resolved = join(dirname(path), target).replace(/\/$/, "");
+      const resolved = posix.join(posix.dirname(path), target).replace(/\/$/, "");
       if (resolved.startsWith("..") || has(resolved) || !existsSync(join(PSTACK, resolved))) return link;
       const kind = statSync(join(PSTACK, resolved)).isDirectory() ? "tree" : "blob";
       return `](${GITHUB}/${kind}/main/pstack/${resolved}${href.slice(href.search(/[#?]|$/))})`;
@@ -153,13 +159,11 @@ for (const [path, text] of texts) {
 const CREDIT = `> Adapted from [pstack](${GITHUB}/tree/main/pstack) by poteto (Lauren Tan), MIT. cheps is an unofficial port for Claude Code.\n\n`;
 const renamed = new Map();
 const unported = [];
-// Scripts and manifests carry upstream names too, in package names and marker files. The statechart test corpus is
-// fixture data with upstream's own paths in it, so it stays byte for byte.
+// Scripts and manifests carry upstream names too, in package names and marker files.
 const SCRIPT = /\.(ts|mjs|js|json|lock|tsv|html)$/;
-const FIXTURE = /^skills\/statechart\/scripts\/test\//;
 for (const [path, entry] of files) {
   const target = rename(path);
-  const script = !texts.has(path) && SCRIPT.test(path) && !FIXTURE.test(path);
+  const script = !texts.has(path) && SCRIPT.test(path);
   if (texts.has(path) || script) {
     let text = rename(texts.get(path) ?? entry.bytes.toString("utf8"));
     if (path === "docs/guide/README.md") text = text.replace(/^(# [^\n]*\n\n)/, `$1${CREDIT}`);
@@ -173,7 +177,7 @@ for (const [path, entry] of files) {
 fail(unported);
 
 for (const name of KIT_SKILLS) {
-  for (const path of walk(join(KIT, "skills", name))) renamed.set(join("skills", relative(join(KIT, "skills"), path)), file(path));
+  for (const path of walk(join(KIT, "skills", name))) renamed.set(posix.join("skills", bundlePath(join(KIT, "skills"), path)), file(path));
 }
 renamed.set("licenses/pstack.txt", renamed.get("LICENSE"));
 renamed.delete("LICENSE");
@@ -252,7 +256,7 @@ renamed.set("SKILL.md", { bytes: Buffer.from(SKILL), executable: false });
 renamed.set("UPSTREAM", { bytes: Buffer.from(`${GITHUB}\npstack ${version}\ncommit ${commit}\n`), executable: false });
 
 if (process.argv.includes("--check")) {
-  const onDisk = new Map(existsSync(OUT) ? walk(OUT).map((path) => [relative(OUT, path), file(path)]) : []);
+  const onDisk = new Map(existsSync(OUT) ? walk(OUT).map((path) => [bundlePath(OUT, path), file(path)]) : []);
   const drifted = [...new Set([...renamed.keys(), ...onDisk.keys()])].sort().filter((path) => {
     const [want, have] = [renamed.get(path), onDisk.get(path)];
     return !want || !have || !want.bytes.equals(have.bytes) || want.executable !== have.executable;

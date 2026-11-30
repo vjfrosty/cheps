@@ -4,7 +4,9 @@ In this page you install the skill, pick which models cheps uses, and run your f
 
 ## Install the skill
 
-Copy the `cheps` folder to `~/.claude/skills/cheps/`, or to `.claude/skills/cheps/` inside one repository, then start a new Claude Code session. Every command in this guide is `/cheps <name>`, such as `/cheps setup-cheps`.
+As a Claude Code plugin, run `/plugin marketplace add vjfrosty/cheps`, then `/plugin install cheps@vjfrosty-plugins`. The plugin also installs the two subagents, and its command is `/cheps:cheps <name>` (bare `/cheps` works when no other command has that name).
+
+Or copy the `cheps` folder to `~/.claude/skills/cheps/`, or to `.claude/skills/cheps/` inside one repository, then start a new Claude Code session. Every command in this guide is `/cheps <name>`, such as `/cheps setup-cheps`.
 
 On claude.ai, upload `cheps.zip` under Settings → Capabilities → Skills. There cheps has no subagents, so it runs their steps inline, as [cheps on claude.ai](../harness/claude-ai.md) describes.
 

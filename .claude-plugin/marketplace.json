@@ -1,0 +1,24 @@
+{
+  "name": "vjfrosty-plugins",
+  "owner": {
+    "name": "Yasen Ivanov",
+    "url": "https://github.com/vjfrosty"
+  },
+  "metadata": {
+    "description": "Claude Code plugins by vjfrosty"
+  },
+  "plugins": [
+    {
+      "name": "cheps",
+      "source": "./",
+      "description": "Rigorous engineering workflows for Claude Code: bug fixes, features, refactors, reviews, TDD and overnight runs.",
+      "author": {
+        "name": "Yasen Ivanov"
+      },
+      "repository": "https://github.com/vjfrosty/cheps",
+      "license": "MIT",
+      "category": "development",
+      "tags": ["workflows", "tdd", "code-review", "subagents", "pstack"]
+    }
+  ]
+}

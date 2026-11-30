@@ -28,5 +28,11 @@ jobs:
       - name: Check that cheps/ matches a fresh build
         run: node tools/build.mjs --upstream upstream --check
 
+      - name: Check that plugin.json matches the newest CHANGELOG version
+        run: |
+          want=$(sed -n 's/^## \([0-9][^ ]*\).*/\1/p' CHANGELOG.md | head -1)
+          have=$(node -p 'require("./.claude-plugin/plugin.json").version')
+          [ "$want" = "$have" ] || { echo "plugin.json says $have, CHANGELOG.md says $want"; exit 1; }
+
       - name: Test the make-bot-ui server
         run: node --test src/overrides/*/scripts/test/*.test.mjs

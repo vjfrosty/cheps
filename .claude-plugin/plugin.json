@@ -1,0 +1,16 @@
+{
+  "name": "cheps",
+  "version": "0.1.0",
+  "description": "Rigorous engineering workflows for Claude Code: bug fixes, features, refactors, reviews, TDD and overnight runs. Unofficial port of pstack.",
+  "author": {
+    "name": "Yasen Ivanov",
+    "url": "https://github.com/vjfrosty"
+  },
+  "homepage": "https://github.com/vjfrosty/cheps",
+  "repository": "https://github.com/vjfrosty/cheps",
+  "license": "MIT",
+  "icon": "./assets/logo.png",
+  "keywords": ["claude-code", "claude-skill", "agent-skills", "developer-workflow", "code-review", "tdd", "pstack"],
+  "skills": ["./cheps"],
+  "agents": ["./cheps/agents/cheps-agent.md", "./cheps/agents/comment-sicko.md"]
+}

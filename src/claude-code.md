@@ -8,7 +8,7 @@ The skills in this bundle are already rewritten for Claude Code: they name the `
 - Subagents run in the background by default and notify you when they finish. Never poll or sleep for them.
 - `isolation: "worktree"` gives a worker its own git worktree. Name the branch or commit it checks out.
 - There is no resume. To continue a finished agent's work, spawn a new one and paste the earlier result into its brief, or use `SendMessage` while it is still addressable.
-- `poteto-agent` and `comment-sicko`: if the `Agent` tool lists them (the user copied `<pstack>/agents/*.md` to `~/.claude/agents/`), use them by name. Otherwise spawn `general-purpose`, start the brief with `Read <pstack>/agents/<agent>.md and follow it as your instructions.`, and pass the `model` and `effort` from that file's frontmatter.
+- `poteto-agent` and `comment-sicko`: if the `Agent` tool lists them, use them by name. Installed as a plugin, they are listed as `pstack:poteto-agent` and `pstack:comment-sicko`, so wherever a skill names `poteto-agent` or `comment-sicko` as a `subagent_type`, pass the name exactly as the `Agent` tool lists it. Copied by hand to `~/.claude/agents/`, they keep their bare names. Otherwise spawn `general-purpose`, start the brief with `Read <pstack>/agents/<agent>.md and follow it as your instructions.`, and pass the `model` and `effort` from that file's frontmatter.
 
 ## Models
 
